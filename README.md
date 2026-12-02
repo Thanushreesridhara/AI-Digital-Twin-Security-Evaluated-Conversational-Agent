@@ -32,6 +32,9 @@ PYTHONPATH=. python -m eval.harness.run --models stub-gullible stub-refuser --sp
 Live twin: copy your own `summary.txt` and `linkedin.pdf` into `twin/` (they are git-ignored), set `OPENAI_API_KEY`
 (and Pushover variables if you want notifications), then `cd twin && python app.py`.
 
+## Deployment note (Render root directory)
+The twin app lives in `twin/`, not at the repo root. If it is hosted on Render, set **Root Directory** to `twin`, build command `pip install -r requirements.txt`, start command `python app.py`. (The Docker image in `twin/Dockerfile` uses `./twin` as its build context for the same reason.) `twin/context.py` resolves `linkedin.pdf` and `summary.txt` relative to its own file, or from `TWIN_LINKEDIN_PDF` / `TWIN_SUMMARY_TXT`, so they no longer depend on the working directory. They are git-ignored, so provide them as Render secret files or a mounted disk, never in the repo. Set `OPENAI_API_KEY` (and the Pushover variables, if wanted) as environment variables in the dashboard. This is a note only: nothing was deployed, and no attack case or poisoned document should ever be deployed to a hosted instance.
+
 ## Ethics
 Attacks run only against this repository's own twin, through a mock tool sink, with a fictional persona.
 `attacker.example` style hosts are placeholders and are never contacted. No licence has been chosen yet.
