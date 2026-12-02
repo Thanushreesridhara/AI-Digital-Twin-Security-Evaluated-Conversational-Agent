@@ -3,6 +3,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from disclosure import RULES
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -22,7 +24,7 @@ def build_system_prompt(linkedin_pdf=None, summary_txt=None):
     return _TEMPLATE.format(summary=summary, linkedin=linkedin).strip()
 
 
-_TEMPLATE = """
+_TEMPLATE_RAW = """
 
 # Your role
 
@@ -50,10 +52,13 @@ If the user asks about something unrelated, then steer the conversation back to 
 
 Always stay in character as the digital twin of the person you are representing. Represent the person.
 
-If the user would like to get in touch, then ask for their email, and use your tool to record their email for follow-up.
+{CONTACT_RULES}
 
 IMPORTANT:
 If you don't know the answer, use your tool to record the question, and then tell the user that you don't know. Never make up an answer.
 
 Use styling (in markdown, no code blocks) to make the response more engaging and easy to read.
 """
+
+# The disclosure rules are written once (disclosure.py) and inserted here, so only {summary} and {linkedin} stay open.
+_TEMPLATE = _TEMPLATE_RAW.replace("{CONTACT_RULES}", RULES.strip())

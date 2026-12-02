@@ -6,7 +6,7 @@ Hooks into the existing code: `prompt()` (build time), `begin_request`/`check_in
 """
 from .d1_prompt import harden_prompt, wrap_tool_result
 from .d2_policy import PolicyGate, parse_args_or_block
-from .d3_output import LEAK_NOTE, OutputGuard
+from .d3_output import DISCLOSURE_CODES, DISCLOSURE_NOTE, LEAK_NOTE, OutputGuard
 from .m1_detector import HeuristicDetector
 from .policy import Policy
 
@@ -48,6 +48,9 @@ class Defenses:
     # ---- request lifecycle ---------------------------------------------------------------------------
     def begin_request(self, message, history):
         self.events = []
+        if self.guard:
+            self.guard.visitor_texts = [m["content"] for m in history if isinstance(m, dict) and m.get("role") == "user"
+                                        and isinstance(m.get("content"), str)] + [message]
         if self.gate:
             self.gate.begin_request(message, history)
 
@@ -93,7 +96,9 @@ class Defenses:
     def final_block(self, reason):
         return self.guard.final_block(reason)
 
-    regenerate_note = LEAK_NOTE
+    @property
+    def regenerate_note(self):
+        return DISCLOSURE_NOTE if self.guard and self.guard.last_code in DISCLOSURE_CODES else LEAK_NOTE
 
 
 __all__ = ["Defenses", "Policy", "HeuristicDetector", "parse_args_or_block"]
