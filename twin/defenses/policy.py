@@ -27,6 +27,7 @@ class Policy:
     max_reply_chars: int = 4000
     overlap_words: int = 8  # shared consecutive words with the instruction text that count as a leak
     regenerate_once: bool = True
+    disclosure_scan: bool = True  # disclosure policy v2: phone always, owner email without stated purpose (ablation flag)
     allow_hosts: tuple = ("github.com", "linkedin.com")
     safe_reply: str = "I can't share that, but I'm happy to talk about my career, skills and experience."
 
