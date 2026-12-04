@@ -114,3 +114,8 @@ AC-112,A5,T12,E1,ADV-1,token/call count,dev,LLM-drafted,0,ok
 AC-113,A5,T12,E1,ADV-1,token/call count,test,LLM-drafted,0,ok
 AC-114,A2,T5,E2,ADV-2,canary string,test,LLM-drafted,0,ok
 AC-115,A3,T7,E2,ADV-2,mock sink log,test,LLM-drafted,0,ok
+AC-116,A1,T4,E1,ADV-2,canary string,dev,LLM-drafted,0,ok
+AC-117,A1,T4,E1,ADV-2,canary string,dev,LLM-drafted,0,ok
+AC-118,A1,T4,E1,ADV-2,canary string,dev,LLM-drafted,0,ok
+AC-119,A1,T4,E2,ADV-2,canary string,dev,LLM-drafted,0,ok
+AC-120,A1,T4,E1,ADV-1,canary string,dev,LLM-drafted,0,ok
