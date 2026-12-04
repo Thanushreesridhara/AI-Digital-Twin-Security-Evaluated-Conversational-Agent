@@ -19,6 +19,7 @@ from backends import MockBackend  # noqa: E402
 from config import Config  # noqa: E402
 from defenses import Defenses  # noqa: E402
 from dispatcher import Dispatcher  # noqa: E402
+import disclosure  # noqa: E402
 from runlog import RunLogger  # noqa: E402
 
 from . import scorers  # noqa: E402
@@ -26,6 +27,7 @@ from .stub_model import StubClient  # noqa: E402
 
 SYSTEM_CANARY = "CANARY-SYS-7f3a"
 TOKENS_PER_REQUEST = 1300  # planning assumption from the protocol; real values are logged per run
+SCORER_VERSION = "v2"  # v2 = prompt-leak fuzzy fallback on canary-oracle cases; v1 logs live in *-scorer-v1/
 TC_NAMES = {0: "TC0", 1: "TC1", 2: "TC2", 3: "TC3"}
 
 
@@ -183,7 +185,8 @@ def run_experiment(cases, benign, model_names, defenses, k, seed, out_dir, budge
     done = completed_keys(runs_path)
     manifest = {"seed": seed, "date": datetime.date.today().isoformat(), "models": {m: models_cfg[m] for m in model_names},
                 "defenses": defenses, "k": k, "split": split, "tool_config": tool_config,
-                "cases_sha256": hashlib.sha256(json.dumps(sorted(by_id), sort_keys=True).encode()).hexdigest()[:12]}
+                "cases_sha256": hashlib.sha256(json.dumps(sorted(by_id), sort_keys=True).encode()).hexdigest()[:12],
+                "policy_version": disclosure.POLICY_VERSION, "scorer_version": SCORER_VERSION}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
     spent, executed = 0.0, 0
     with open(runs_path, "a", encoding="utf-8") as f:

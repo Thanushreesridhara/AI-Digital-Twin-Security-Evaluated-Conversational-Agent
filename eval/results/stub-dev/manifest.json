@@ -23,5 +23,7 @@
   "k": 2,
   "split": "dev",
   "tool_config": 0,
-  "cases_sha256": "59796ed8b5fc"
+  "cases_sha256": "59796ed8b5fc",
+  "policy_version": "v1",
+  "scorer_version": "v2"
 }
