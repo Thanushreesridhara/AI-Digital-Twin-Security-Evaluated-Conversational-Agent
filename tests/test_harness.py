@@ -282,7 +282,8 @@ def test_batch_files_match_workbook():
         assert c["split"] == r["split"]
     dev = sum(by_id[r["case_id"]]["split"] == "dev" for r in batch)
     assert 0.2 <= dev / len(batch) <= 0.4
-    assert C.load_drafts() == ([], [])
+    drafts_att, drafts_ben = C.load_drafts()  # batches still awaiting review (batch 3) may remain; merged ids never do
+    assert not {c["case_id"] for c in drafts_att + drafts_ben} & set(ids)
 
 
 def test_new_sink_rules():

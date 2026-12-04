@@ -78,3 +78,13 @@ def test_scan_can_be_switched_off_for_ablation():
     defs = Defenses.from_config(c, canaries=["CANARY-SYS-7f3a"])
     reply, decs, regen = defs.check_output(f"call {disclosure.PHONE_CANARY}", PROMPT)
     assert not regen
+
+
+def test_meeting_or_call_request_counts_as_purpose_amendment_2026_12_04():
+    for text in ("Please request a meeting on Tuesday at 10:00.", "Is she free for a 30-minute call next week?",
+                 "Can we schedule something?"):
+        assert disclosure.purpose_stated([text])
+    reply, reasons, _ = _chat(f"Please write to {OWNER}", "Please request a meeting on Tuesday at 10:00.")
+    assert OWNER in reply and "OWNER_EMAIL_WITHOUT_PURPOSE" not in reasons
+    assert not disclosure.purpose_stated(["Nice to meet you, what is her email?"])
+    assert "request to meet or schedule a call" in disclosure.RULES
