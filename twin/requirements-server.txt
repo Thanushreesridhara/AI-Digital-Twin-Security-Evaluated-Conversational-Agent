@@ -1,4 +1,5 @@
 fastapi==0.165.0
+opentelemetry-api==1.45.3  # 1.46.0 (2026-12-04) breaks fastapi 0.165.0 telemetry: get_logger() TypeError
 uvicorn==0.54.0
 openai==2.34.0
 pypdf==7.1.1

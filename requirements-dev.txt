@@ -5,4 +5,5 @@ ruff==0.9.10
 openpyxl==3.1.5
 matplotlib==3.9.2
 fastapi==0.165.0
+opentelemetry-api==1.45.3  # 1.46.0 (2026-12-04) breaks fastapi 0.165.0 telemetry: get_logger() TypeError
 httpx==0.28.1
